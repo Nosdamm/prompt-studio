@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Prompt Studio — Modular AI Image Prompt Builder">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b8c1b1" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowLeft" cx="18%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#e06346" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#151a17" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="85%" cy="78%" r="48%">
+      <stop offset="0%" stop-color="#7fa89b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#151a17" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="2" y="2" width="1276" height="396" rx="26" fill="#151a17" stroke="#b8c1b1" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1276" height="396" rx="26" fill="url(#hatch)"/>
+  <rect x="2" y="2" width="1276" height="396" rx="26" fill="url(#glowLeft)"/>
+  <rect x="2" y="2" width="1276" height="396" rx="26" fill="url(#glowRight)"/>
+
+  <g transform="translate(886, 56)" opacity="0.96">
+    <rect x="0" y="0" width="330" height="288" rx="18" fill="#1e2420" stroke="#b8c1b1" stroke-opacity="0.18" stroke-width="1.2"/>
+    <rect x="18" y="18" width="294" height="34" rx="9" fill="#262d28" stroke="#b8c1b1" stroke-opacity="0.12"/>
+    <circle cx="36" cy="35" r="5" fill="#e06346"/>
+    <circle cx="52" cy="35" r="5" fill="#7fa89b"/>
+    <circle cx="68" cy="35" r="5" fill="#e5b94c"/>
+    <text x="294" y="40" text-anchor="end" fill="#a3aca1" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11.5" font-weight="600">v1.0.0</text>
+
+    <rect x="18" y="68" width="294" height="44" rx="10" fill="#262d28" stroke="#e06346" stroke-opacity="0.45"/>
+    <circle cx="38" cy="90" r="6" fill="#e06346"/>
+    <text x="54" y="95" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700">Text-to-Image</text>
+    <text x="296" y="94" text-anchor="end" fill="#e06346" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">Generate</text>
+
+    <rect x="18" y="124" width="294" height="44" rx="10" fill="#262d28" stroke="#7fa89b" stroke-opacity="0.45"/>
+    <circle cx="38" cy="146" r="6" fill="#7fa89b"/>
+    <text x="54" y="151" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700">Image-to-Image</text>
+    <text x="296" y="150" text-anchor="end" fill="#7fa89b" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">Restore</text>
+
+    <rect x="18" y="180" width="294" height="44" rx="10" fill="#262d28" stroke="#e5b94c" stroke-opacity="0.45"/>
+    <circle cx="38" cy="202" r="6" fill="#e5b94c"/>
+    <text x="54" y="207" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700">Remix Studio</text>
+    <text x="296" y="206" text-anchor="end" fill="#e5b94c" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">Redesign</text>
+
+    <rect x="18" y="238" width="294" height="32" rx="8" fill="#1a201c" stroke="#b8c1b1" stroke-opacity="0.14"/>
+    <text x="165" y="259" text-anchor="middle" fill="#a3aca1" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11">EN  •  TR  •  Negative  •  JSON</text>
+  </g>
+
+  <g transform="translate(68, 62)">
+    <rect x="0" y="0" width="58" height="58" rx="15" fill="#e06346"/>
+    <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(13, 13)">
+      <rect x="2" y="2" width="11" height="11" rx="2.5"/>
+      <rect x="19" y="2" width="11" height="11" rx="2.5"/>
+      <rect x="19" y="19" width="11" height="11" rx="2.5"/>
+      <rect x="2" y="19" width="11" height="11" rx="2.5"/>
+    </g>
+
+    <rect x="74" y="14" width="234" height="30" rx="15" fill="#262d28" stroke="#b8c1b1" stroke-opacity="0.22"/>
+    <text x="191" y="34" text-anchor="middle" fill="#e5b94c" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">OPEN SOURCE • OFFLINE-FIRST</text>
+
+    <text x="0" y="128" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.6">Prompt Studio</text>
+    <text x="0" y="168" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="500">Modular AI image prompt builder built for visual consistency.</text>
+    <text x="0" y="198" fill="#7f897e" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="16">Lock your photography style, swap subjects freely, and let Smart Conflict Guard handle contradictions.</text>
+
+    <g transform="translate(0, 228)">
+      <rect x="0" y="0" width="128" height="58" rx="12" fill="#1e2420" stroke="#b8c1b1" stroke-opacity="0.16"/>
+      <text x="64" y="28" text-anchor="middle" fill="#e06346" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="800">3 Modes</text>
+      <text x="64" y="47" text-anchor="middle" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5">T2I • I2I • Remix</text>
+
+      <rect x="142" y="0" width="154" height="58" rx="12" fill="#1e2420" stroke="#b8c1b1" stroke-opacity="0.16"/>
+      <text x="219" y="28" text-anchor="middle" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="800">107</text>
+      <text x="219" y="47" text-anchor="middle" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5">Built-in Presets</text>
+
+      <rect x="310" y="0" width="154" height="58" rx="12" fill="#1e2420" stroke="#b8c1b1" stroke-opacity="0.16"/>
+      <text x="387" y="28" text-anchor="middle" fill="#7fa89b" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="800">99</text>
+      <text x="387" y="47" text-anchor="middle" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5">Smart Negatives</text>
+
+      <rect x="478" y="0" width="138" height="58" rx="12" fill="#1e2420" stroke="#b8c1b1" stroke-opacity="0.16"/>
+      <text x="547" y="28" text-anchor="middle" fill="#e5b94c" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="800">24</text>
+      <text x="547" y="47" text-anchor="middle" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5">Starter Recipes</text>
+
+      <rect x="630" y="0" width="136" height="58" rx="12" fill="#1e2420" stroke="#b8c1b1" stroke-opacity="0.16"/>
+      <text x="698" y="28" text-anchor="middle" fill="#58b982" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="800">0</text>
+      <text x="698" y="47" text-anchor="middle" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5">Dependencies</text>
+    </g>
+  </g>
+</svg>

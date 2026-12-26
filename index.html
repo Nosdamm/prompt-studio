@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Studio — Modüler Prompt Builder</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e06346'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6.5' y='6.5' width='7.5' height='7.5' rx='1.5'/%3E%3Crect x='18' y='6.5' width='7.5' height='7.5' rx='1.5'/%3E%3Crect x='18' y='18' width='7.5' height='7.5' rx='1.5'/%3E%3Crect x='6.5' y='18' width='7.5' height='7.5' rx='1.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mode="t2i">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Prompt Studio</h1>
+          <span class="brand-subtitle">Modüler Prompt Builder</span>
+        </div>
+      </div>
+
+      <!-- Ortalanmış Segmented Mod Kontrolü -->
+      <nav class="mode-segmented" aria-label="Çalışma modu seçimi">
+        <button type="button" class="mode-tab active" id="btn-mode-t2i" data-mode="t2i" aria-pressed="true" title="Sıfırdan Üretim (Text-to-Image)">
+          <span class="mode-tab-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+            </svg>
+          </span>
+          <span>Text-to-Image</span>
+        </button>
+        <button type="button" class="mode-tab" id="btn-mode-i2i" data-mode="i2i" aria-pressed="false" title="Görsel İyileştirme / Restorasyon (Image-to-Image)">
+          <span class="mode-tab-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </span>
+          <span>Image-to-Image</span>
+        </button>
+        <button type="button" class="mode-tab" id="btn-mode-remix" data-mode="remix" aria-pressed="false" title="Düzenle / Yeniden Tasarla (Remix)">
+          <span class="mode-tab-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </span>
+          <span>Remix</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-open-templates" title="Kayıtlı ve hazır şablonları görüntüle / uygula">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span class="hide-compact">Şablonlarım</span>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm" id="btn-save-template" title="Mevcut ayarları yeni şablon olarak kaydet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span>Kaydet</span>
+        </button>
+
+        <button type="button" class="btn-icon" id="btn-toggle-theme" title="Koyu / Aydınlık Tema Değiştir" aria-label="Tema değiştir">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <div class="overflow-menu-wrap">
+          <button type="button" class="btn-icon" id="btn-more-menu" title="Veri, yedekleme ve sıfırlama seçenekleri" aria-label="Diğer işlemler" aria-haspopup="menu" aria-expanded="false" aria-controls="header-more-menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1.2"></circle>
+              <circle cx="19" cy="12" r="1.2"></circle>
+              <circle cx="5" cy="12" r="1.2"></circle>
+            </svg>
+          </button>
+          <div class="overflow-dropdown" id="header-more-menu" role="menu" hidden>
+            <button type="button" class="dropdown-item" id="btn-export-backup" role="menuitem" title="Tüm şablon ve özel seçenekleri JSON dosyası olarak yedekle">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Yedeği İndir (JSON)</span>
+            </button>
+            <button type="button" class="dropdown-item" id="btn-import-backup" role="menuitem" title="Daha önce aldığın yedek JSON dosyasını yükle">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Yedek Yükle (JSON)</span>
+            </button>
+            <div class="dropdown-divider" role="separator"></div>
+            <button type="button" class="dropdown-item dropdown-item-danger" id="btn-reset-all" role="menuitem" title="Aktif modun tüm seçimlerini varsayılana sıfırla">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>Aktif Modu Sıfırla</span>
+            </button>
+          </div>
+          <input type="file" id="input-import-file" accept=".json,application/json" hidden />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- SOL PANEL: Modüler Editör -->
+    <section class="editor-column" aria-label="Modüler Prompt Editörü">
+      <!-- MOD 1: Text-to-Image (Mevcut Uygulama — Değişmeden Korunur) -->
+      <div id="t2i-editor-root" class="mode-editor-root">
+        <!-- Hızlı Şablon Şeridi -->
+        <div class="quick-strip">
+          <div class="quick-strip-meta">
+            <span class="quick-strip-label">Aktif Kombinasyon</span>
+            <span class="quick-strip-active" id="active-combo-summary">Stüdyo Yakın Portre + Koyu Kahve Bukle & Blazer</span>
+          </div>
+          <div class="quick-strip-buttons">
+            <button type="button" class="pill-btn" data-open-template-tab="technical">Teknik Stil Seç</button>
+            <button type="button" class="pill-btn" data-open-template-tab="subject">Karakter Seç</button>
+            <button type="button" class="pill-btn" data-open-template-tab="full">Tam Sahne Seç</button>
+          </div>
+        </div>
+
+        <!-- BÖLÜM 1: Sabit Teknik Altyapı -->
+        <section class="module-section section-technical" id="section-technical">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-index">1</span>
+              <div>
+                <h2>Sabit Teknik Altyapı <span class="badge-muted">Kilit Modüller</span></h2>
+                <p class="section-desc">Fotoğrafik kaliteyi, gerçekçi cilt dokusunu, ışığı ve film karakterini sabit tutar.</p>
+              </div>
+            </div>
+            <button type="button" class="lock-toggle" id="btn-toggle-tech-lock" aria-pressed="false" title="Teknik bloğu kilitleyerek karakter değiştirirken yanlışlıkla bozulmasını önle">
+              <span class="lock-icon" id="tech-lock-icon" aria-hidden="true">
+                <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                </svg>
+              </span>
+              <span id="tech-lock-text">Açık</span>
+            </button>
+          </div>
+
+          <div class="lock-notice" id="tech-lock-notice" hidden>
+            <span style="display:inline-flex;align-items:center;gap:7px;">
+              <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Sabit Teknik Altyapı kilitli. Karakter değiştirirken bu blok korunur.</span>
+            </span>
+            <button type="button" class="btn-link" id="btn-unlock-tech-inline">Kilidi Aç</button>
+          </div>
+
+          <div class="section-body" id="technical-modules-container">
+            <!-- JS tarafından doldurulur -->
+          </div>
+        </section>
+
+        <!-- BÖLÜM 2: Değişken Özne -->
+        <section class="module-section section-subject" id="section-subject">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-index section-index-subject">2</span>
+              <div>
+                <h2>Değişken Özne <span class="badge-amber">Tak-Çıkar Bloğu</span></h2>
+                <p class="section-desc">Her yeni üretimde sadece bu bölümü değiştirerek farklı karakter, ifade ve kıyafet alabilirsin.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-subject" title="Teknik altyapıya dokunmadan sadece karakter bloğunu varsayılana döndür">
+              Özneyi Sıfırla
+            </button>
+          </div>
+
+          <div class="section-body" id="subject-modules-container">
+            <!-- JS tarafından doldurulur -->
+          </div>
+        </section>
+      </div>
+
+      <!-- MOD 2: Image-to-Image (Görsel İyileştirme / Restorasyon) -->
+      <div id="i2i-editor-root" class="mode-editor-root" hidden>
+        <!-- JS tarafından doldurulur -->
+      </div>
+
+      <!-- MOD 3: Düzenle / Yeniden Tasarla (Remix) -->
+      <div id="remix-editor-root" class="mode-editor-root" hidden>
+        <!-- JS tarafından doldurulur -->
+      </div>
+    </section>
+
+    <!-- SAĞ PANEL: Canlı 4'lü Çıktı Paneli -->
+    <aside class="output-column" aria-label="Canlı Prompt Çıktısı">
+      <div class="output-panel">
+        <!-- Akıllı Çakışma Koruması Özeti -->
+        <div class="conflict-banner" id="conflict-banner" hidden>
+          <div class="conflict-banner-header">
+            <span class="conflict-icon" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </span>
+            <div>
+              <strong id="conflict-banner-title">Akıllı Çakışma Koruması Devrede</strong>
+              <span class="conflict-banner-sub">Çakışan negatif etiketler otomatik pasifleştirildi.</span>
+            </div>
+          </div>
+          <div class="conflict-list" id="conflict-list"></div>
+        </div>
+
+        <!-- Panel Üst Bilgi & İstatistik -->
+        <div class="output-header">
+          <div>
+            <h2>Canlı Çıktı Paneli</h2>
+            <div class="output-stats" id="output-stats">
+              <span id="stat-words">0 kelime</span>
+              <span class="dot-sep">•</span>
+              <span id="stat-chars">0 karakter</span>
+              <span class="dot-sep">•</span>
+              <span id="stat-neg">0 negatif</span>
+            </div>
+          </div>
+          <span class="conflict-chip-badge" id="conflict-count-badge" hidden>0 Çakışma</span>
+        </div>
+
+        <!-- 4'lü Sekmeler -->
+        <div class="output-tabs" role="tablist" aria-label="Çıktı formatları">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="en" title="İngilizce Prompt">İngilizce</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tr" title="Türkçe Önizleme">Türkçe</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="negative" title="Negatif Prompt">Negatif</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="json" title="JSON Çıktısı">JSON</button>
+        </div>
+
+        <!-- Sekme 1: İngilizce Prompt -->
+        <div class="tab-pane active" id="pane-en" role="tabpanel">
+          <div class="pane-toolbar">
+            <div class="format-pills" id="output-format-pills" role="group" aria-label="İngilizce prompt biçimi">
+              <button type="button" class="format-pill active" data-format="standard">Standart</button>
+              <button type="button" class="format-pill" data-format="structured">Bölümlü</button>
+              <button type="button" class="format-pill" data-format="midjourney">Midjourney</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="en" title="Panoya kopyala (⌘⇧C / Ctrl+Shift+C)">
+              <span class="copy-label">Kopyala</span>
+            </button>
+          </div>
+
+          <div class="mj-options" id="mj-options" hidden>
+            <label for="select-aspect-ratio">En-Boy Oranı (--ar):</label>
+            <select id="select-aspect-ratio" class="select-compact">
+              <option value="">Yok (Varsayılan)</option>
+              <option value="4:5" selected>4:5 (Portre / Instagram)</option>
+              <option value="2:3">2:3 (Klasik Portre)</option>
+              <option value="3:4">3:4 (Dikey Editorial)</option>
+              <option value="1:1">1:1 (Kare)</option>
+              <option value="9:16">9:16 (Dikey Hikaye/Reels)</option>
+              <option value="16:9">16:9 (Sinematik Yatay)</option>
+            </select>
+          </div>
+
+          <div class="output-box" id="output-en" tabindex="0"></div>
+          <p class="output-hint" id="output-en-hint">Nano Banana, Flux, Higgsfield, GPT Image ve Stable Diffusion için temiz tek blok.</p>
+        </div>
+
+        <!-- Sekme 2: Türkçe Önizleme -->
+        <div class="tab-pane" id="pane-tr" role="tabpanel" hidden>
+          <div class="pane-toolbar">
+            <span class="pane-caption">Üreteceğin sahnenin Türkçe kontrol özeti</span>
+            <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="tr">
+              <span class="copy-label">Kopyala</span>
+            </button>
+          </div>
+          <div class="output-box output-tr-blocks" id="output-tr" tabindex="0"></div>
+          <p class="output-hint">Bu sekme kontrol amaçlıdır; görsel üreticiye genellikle İngilizce Prompt sekmesi yapıştırılır.</p>
+        </div>
+
+        <!-- Sekme 3: Negatif Prompt -->
+        <div class="tab-pane" id="pane-negative" role="tabpanel" hidden>
+          <div class="pane-toolbar">
+            <label class="inline-check">
+              <input type="checkbox" id="toggle-neg-tr-notes" />
+              <span>Türkçe açıklamalarla listele</span>
+            </label>
+            <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="negative">
+              <span class="copy-label">Kopyala</span>
+            </button>
+          </div>
+          <div class="output-box" id="output-negative" tabindex="0"></div>
+          <div class="neg-annotated-list" id="output-negative-annotated" hidden></div>
+          <p class="output-hint">Sabit Negatif + Özne Negatifi etiketlerinin aktif (ve çakışmayan) birleşimi.</p>
+        </div>
+
+        <!-- Sekme 4: JSON Çıktısı -->
+        <div class="tab-pane" id="pane-json" role="tabpanel" hidden>
+          <div class="pane-toolbar">
+            <span class="pane-caption">API veya otomasyon için yapılandırılmış çıktı</span>
+            <div class="toolbar-btn-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-download-json">JSON İndir</button>
+              <button type="button" class="btn btn-primary btn-sm btn-copy" data-copy-target="json">
+                <span class="copy-label">Kopyala</span>
+              </button>
+            </div>
+          </div>
+          <pre class="output-box output-json" id="output-json" tabindex="0"></pre>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL: Yeni Seçenek Ekle -->
+  <div class="modal-backdrop" id="modal-add-option" hidden role="dialog" aria-modal="true" aria-labelledby="modal-add-option-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-add-option-title">Yeni Seçenek Ekle</h3>
+          <p class="modal-sub" id="modal-add-option-sub">Bu listeye kendi özel seçeneğini ekle; tarayıcıya otomatik kaydedilir.</p>
+        </div>
+        <button type="button" class="btn-modal-close" data-close-modal="modal-add-option" aria-label="Kapat">×</button>
+      </div>
+      <form id="form-add-option" class="modal-body">
+        <input type="hidden" id="add-opt-module" />
+        <div class="form-field">
+          <label for="add-opt-label">Türkçe Kısa Ad <span class="req">*</span></label>
+          <input type="text" id="add-opt-label" placeholder="Örn: 105mm Makro Lens veya Yağmurlu Pencere Işığı" required />
+        </div>
+        <div class="form-field">
+          <label for="add-opt-desc">Görsele Etkisi (Kısa Türkçe Açıklama)</label>
+          <input type="text" id="add-opt-desc" placeholder="Örn: Arka planı doğal yumuşatır, yüz detaylarını öne çıkarır." />
+        </div>
+        <div class="form-field" id="add-opt-fstop-wrap" hidden>
+          <label for="add-opt-fstop">Diyafram Sayısı (Çakışma Koruması İçin)</label>
+          <input type="number" step="0.1" min="0.7" max="32" id="add-opt-fstop" placeholder="Örn: 2.0 veya 4.0" />
+          <small class="field-hint">2.8 ve altı girersen açık diyafram çakışma koruması otomatik devreye girer.</small>
+        </div>
+        <div class="form-field">
+          <label for="add-opt-en">İngilizce Prompt Metni <span class="req">*</span></label>
+          <textarea id="add-opt-en" rows="3" placeholder="Görsel üreticiye gidecek İngilizce ifadeyi yazın..." required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="add-opt-tr">Türkçe Karşılığı (Önizleme İçin)</label>
+          <textarea id="add-opt-tr" rows="2" placeholder="Boş bırakırsan Türkçe Kısa Ad kullanılır."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-add-option">İptal</button>
+          <button type="submit" class="btn btn-primary">Listeye Ekle ve Seç</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Yeni Şablon Olarak Kaydet -->
+  <div class="modal-backdrop" id="modal-save-template" hidden role="dialog" aria-modal="true" aria-labelledby="modal-save-template-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-save-template-title">Yeni Şablon Olarak Kaydet</h3>
+          <p class="modal-sub">Şablonlar tarayıcında güvenle saklanır; istediğin zaman yedek alabilirsin.</p>
+        </div>
+        <button type="button" class="btn-modal-close" data-close-modal="modal-save-template" aria-label="Kapat">×</button>
+      </div>
+      <form id="form-save-template" class="modal-body">
+        <div class="form-field" id="save-tpl-scope-field">
+          <label>Ne Kaydetmek İstiyorsun?</label>
+          <div class="scope-cards">
+            <label class="scope-card">
+              <input type="radio" name="tpl-scope" value="full" checked />
+              <div>
+                <strong>Tam Sahne</strong>
+                <span>Teknik + Karakter + Negatifler</span>
+              </div>
+            </label>
+            <label class="scope-card">
+              <input type="radio" name="tpl-scope" value="technical" />
+              <div>
+                <strong>Teknik Stil</strong>
+                <span>Sadece Bölüm 1 (Kamera, Işık, Cilt, Grade)</span>
+              </div>
+            </label>
+            <label class="scope-card">
+              <input type="radio" name="tpl-scope" value="subject" />
+              <div>
+                <strong>Karakter / Özne</strong>
+                <span>Sadece Bölüm 2 (Yerleşim, Poz, Saç, Kıyafet)</span>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="save-tpl-name">Şablon Adı <span class="req">*</span></label>
+          <input type="text" id="save-tpl-name" placeholder="Örn: Kış Stüdyo — Koyu Kazak" required />
+        </div>
+        <div class="form-field">
+          <label for="save-tpl-desc">Kısa Açıklama</label>
+          <input type="text" id="save-tpl-desc" placeholder="Örn: 90mm f/5.6 soğuk tonlu portre denemesi" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-save-template">İptal</button>
+          <button type="submit" class="btn btn-primary">Şablonu Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Şablonlarım -->
+  <div class="modal-backdrop" id="modal-templates" hidden role="dialog" aria-modal="true" aria-labelledby="modal-templates-title">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-templates-title">Şablon Kütüphanesi</h3>
+          <p class="modal-sub" id="modal-templates-sub">Teknik stili sabit tutup farklı karakterleri tak-çıkar yapabilir veya tam sahne yükleyebilirsin.</p>
+        </div>
+        <button type="button" class="btn-modal-close" data-close-modal="modal-templates" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="template-tabs" role="tablist" id="template-tabs-bar">
+          <button type="button" class="template-tab active" data-tpl-tab="full">Tam Sahne</button>
+          <button type="button" class="template-tab" data-tpl-tab="technical">Teknik Stiller (Bölüm 1)</button>
+          <button type="button" class="template-tab" data-tpl-tab="subject">Karakterler / Özneler (Bölüm 2)</button>
+        </div>
+        <div class="template-grid" id="template-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scriptler (file:// uyumlu klasik yükleme sırası) -->
+  <script src="data/presets.js"></script>
+  <script src="data/i2i-presets.js"></script>
+  <script src="data/remix-presets.js"></script>
+  <script src="js/conflicts.js"></script>
+  <script src="js/i2i-conflicts.js"></script>
+  <script src="js/remix-conflicts.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/prompt-engine.js"></script>
+  <script src="js/i2i-engine.js"></script>
+  <script src="js/remix-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

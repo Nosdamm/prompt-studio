@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Modüler Mimari ve Akıllı Çakışma Koruması">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#e06346"/>
+    </marker>
+    <marker id="arrowSage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7fa89b"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="456" rx="22" fill="#151a17" stroke="#b8c1b1" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <text x="48" y="54" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="800">Modüler Mimari &amp; Akıllı Çakışma Koruması</text>
+  <text x="48" y="80" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="14.5">Seçimleriniz birbiriyle çelişirse sistem ilgili negatif etiketleri otomatik pasifleştirir — tek tıkla geri alınabilir.</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(48, 114)">
+    <rect x="0" y="0" width="320" height="292" rx="16" fill="#1e2420" stroke="#b8c1b1" stroke-opacity="0.22" stroke-width="1.2"/>
+    <text x="22" y="34" fill="#7fa89b" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11.5" font-weight="700">1. AŞAMA • GİRDİ</text>
+    <text x="22" y="60" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="800">Modüler Bloklar</text>
+
+    <rect x="22" y="80" width="276" height="62" rx="10" fill="#262d28" stroke="#7fa89b" stroke-opacity="0.38"/>
+    <text x="36" y="105" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700">Kilitli Teknik Altyapı</text>
+    <text x="36" y="126" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5">Lens • Diyafram • Işık • Cilt • Grade</text>
+
+    <rect x="22" y="156" width="276" height="62" rx="10" fill="#262d28" stroke="#e06346" stroke-opacity="0.38"/>
+    <text x="36" y="181" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700">Tak-Çıkar Özne / Kilitler</text>
+    <text x="36" y="202" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5">Yerleşim • İfade • Poz • Kıyafet • Kimlik</text>
+
+    <rect x="22" y="232" width="276" height="40" rx="9" fill="#1a201c" stroke="#b8c1b1" stroke-opacity="0.16"/>
+    <text x="160" y="257" text-anchor="middle" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12">+ Özel Seçenek &amp; Şablon Kütüphanesi</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="376" y1="260" x2="424" y2="260" stroke="#e06346" stroke-width="2.6" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(432, 114)">
+    <rect x="0" y="0" width="336" height="292" rx="16" fill="#1e2420" stroke="#e5b94c" stroke-opacity="0.52" stroke-width="1.4"/>
+    <text x="22" y="34" fill="#e5b94c" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11.5" font-weight="700">2. AŞAMA • OTOMATİK KORUMA</text>
+    <text x="22" y="60" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="800">Akıllı Çakışma Koruması</text>
+
+    <rect x="22" y="80" width="292" height="58" rx="10" fill="#262d28" stroke="#e5b94c" stroke-opacity="0.34"/>
+    <text x="36" y="103" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">f/1.4 – f/2.8 seçilirse</text>
+    <text x="36" y="123" fill="#e5b94c" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11">bokeh, shallow DOF → oto-pasif</text>
+
+    <rect x="22" y="150" width="292" height="58" rx="10" fill="#262d28" stroke="#e5b94c" stroke-opacity="0.34"/>
+    <text x="36" y="173" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">Çocuk Portre seçilirse</text>
+    <text x="36" y="193" fill="#e5b94c" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11">wrinkles, stubble → oto-gizli</text>
+
+    <rect x="22" y="220" width="292" height="54" rx="10" fill="#262d28" stroke="#e5b94c" stroke-opacity="0.34"/>
+    <text x="36" y="242" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">Obje / Ürün Kilidi seçilirse</text>
+    <text x="36" y="261" fill="#e5b94c" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11">cilt, kıyafet, poz → oto-pasif</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="776" y1="260" x2="824" y2="260" stroke="#7fa89b" stroke-width="2.6" marker-end="url(#arrowSage)"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(832, 114)">
+    <rect x="0" y="0" width="320" height="292" rx="16" fill="#1e2420" stroke="#b8c1b1" stroke-opacity="0.22" stroke-width="1.2"/>
+    <text x="22" y="34" fill="#58b982" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11.5" font-weight="700">3. AŞAMA • CANLI ÇIKTI</text>
+    <text x="22" y="60" fill="#f0f4ed" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="800">4'lü Çıktı Paneli</text>
+
+    <rect x="22" y="82" width="132" height="82" rx="10" fill="#262d28" stroke="#e06346" stroke-opacity="0.4"/>
+    <text x="36" y="108" fill="#e06346" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700">İngilizce</text>
+    <text x="36" y="129" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.2">Modele hazır</text>
+    <text x="36" y="146" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.2">temiz prompt</text>
+
+    <rect x="166" y="82" width="132" height="82" rx="10" fill="#262d28" stroke="#7fa89b" stroke-opacity="0.4"/>
+    <text x="180" y="108" fill="#7fa89b" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700">Türkçe</text>
+    <text x="180" y="129" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.2">Anlaşılır kontrol</text>
+    <text x="180" y="146" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.2">önizlemesi</text>
+
+    <rect x="22" y="178" width="132" height="82" rx="10" fill="#262d28" stroke="#e5b94c" stroke-opacity="0.4"/>
+    <text x="36" y="204" fill="#e5b94c" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700">Negatif</text>
+    <text x="36" y="225" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.2">Çakışmasız aktif</text>
+    <text x="36" y="242" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.2">etiket listesi</text>
+
+    <rect x="166" y="178" width="132" height="82" rx="10" fill="#262d28" stroke="#58b982" stroke-opacity="0.4"/>
+    <text x="180" y="204" fill="#58b982" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700">JSON</text>
+    <text x="180" y="225" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.2">API ve otomasyon</text>
+    <text x="180" y="242" fill="#a3aca1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.2">dışa aktarma</text>
+  </g>
+</svg>
